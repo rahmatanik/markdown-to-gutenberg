@@ -1,0 +1,44 @@
+{
+  "name": "markdown-to-gutenberg",
+  "version": "1.0.0",
+  "description": "Convert Markdown into valid WordPress Gutenberg block markup \u2014 headings, lists, code, quotes, images, tables.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --no-warnings --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.0"
+  },
+  "keywords": [
+    "wordpress",
+    "gutenberg",
+    "markdown",
+    "blocks",
+    "converter"
+  ],
+  "author": "Rahmat Ullah",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahmatanik/markdown-to-gutenberg.git"
+  },
+  "bin": {
+    "markdown-to-gutenberg": "./dist/cli.js"
+  }
+}
