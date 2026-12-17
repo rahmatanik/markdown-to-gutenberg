@@ -1,4 +1,4 @@
-import { escapeHtml, inline } from "./inline.ts";
+import { escapeHtml, inline, safeUrl } from "./inline.ts";
 
 export { inline, escapeHtml };
 
@@ -67,7 +67,7 @@ export function toBlocks(markdown: string, _opts: Options = {}): string {
     const img = /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/.exec(line);
     if (img) {
       flushPara();
-      out.push(block("image", `<figure class="wp-block-image"><img src="${img[2]}" alt="${escapeHtml(img[1])}"/></figure>`));
+      out.push(block("image", `<figure class="wp-block-image"><img src="${safeUrl(escapeHtml(img[2]))}" alt="${escapeHtml(img[1])}"/></figure>`));
       i++;
       continue;
     }

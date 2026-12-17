@@ -34,3 +34,9 @@ test("tables", () => {
   const out = toBlocks("| Plan | Price |\n|---|---:|\n| Pro | $9 |");
   assert.match(out, /<figure class="wp-block-table"><table><thead><tr><th>Plan<\/th><th>Price<\/th><\/tr><\/thead><tbody><tr><td>Pro<\/td><td>\$9<\/td><\/tr><\/tbody><\/table><\/figure>/);
 });
+
+test("neutralises javascript: URLs and attribute injection", () => {
+  const out = toBlocks('[x](javascript:alert(1))\n\n![a](x"onerror="y)');
+  assert.ok(!out.includes("javascript:"));
+  assert.ok(!/onerror="/.test(out));
+});
